@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import { services } from '../../data/services';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const crumbs = [ { label: 'Home', href: '/' }, { label: 'Services', href: '/services/' } ];
+const groups = [
+  { heading: 'Repairs & Emergencies', slugs: ['roof-repair', 'roof-leak-repair', 'emergency-roofing-services', 'storm-damage-roofing'] },
+  { heading: 'Replace & Install', slugs: ['roof-replacement', 'residential-roofing', 'commercial-roofing'] },
+  { heading: 'Protect & Assess', slugs: ['roof-inspections', 'roof-coating', 'waterproofing'] },
+  { heading: 'By Roof System', slugs: ['tile-roofing', 'shingle-roofing', 'flat-roofing'] },
+];
+const title = 'Roofing Services in South Florida | Pearl Roofing';
+const description = 'Explore Pearl Roofing’s full range of South Florida roofing services — repair, replacement, leak repair, inspection, coating, waterproofing and more. Free estimates.';
+---
+<BaseLayout title={title} description={description} canonical="/services/" schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero
+    eyebrow="Services"
+    title="Complete roofing services across South Florida"
+    lead="From a single leak to a full re-roof, Pearl Roofing covers every roofing need for homes and businesses — with the same standards on every job."
+    crumbs={crumbs}
+    variant="ink"
+  />
+  <section class="section">
+    <div class="container">
+      {groups.map((g, gi) => (
+        <div class="svc-group">
+          <div class="svc-group__head">
+            <h2>{g.heading}</h2>
+            <span class="rule" style="flex:1"></span>
+          </div>
+          <div class="grid grid-3">
+            {g.slugs.map((slug, i) => {
+              const s = services.find((x) => x.slug === slug);
+              return s ? <ServiceCard service={s} delay={i * 50} /> : null;
+            })}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+  <FinalCTA />
+</BaseLayout>
+
+<style>
+  .svc-group + .svc-group { margin-top: 3.5rem; }
+  .svc-group__head { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem; }
+  .svc-group__head h2 { font-size: var(--fs-h3); white-space: nowrap; }
+</style>

@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import { site, hasVerifiedReviews } from '../data/site';
+import { reviews } from '../data/reviews';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [ { label: 'Home', href: '/' }, { label: 'Testimonials', href: '/testimonials/' } ];
+const title = 'Testimonials | Pearl Roofing South Florida';
+const description = 'Read what South Florida homeowners and businesses say about Pearl Roofing’s roof repair, replacement and inspection work.';
+const hasReviews = reviews.length > 0;
+---
+<BaseLayout title={title} description={description} canonical="/testimonials/" schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero
+    eyebrow="Testimonials"
+    title="What our customers say"
+    lead="Our reputation is built one roof — and one satisfied customer — at a time."
+    crumbs={crumbs}
+    variant="ink"
+  />
+  <section class="section">
+    <div class="container">
+      {hasReviews ? (
+        <div class="grid grid-3">
+          {reviews.map((r, i) => (
+            <figure class="review-card card" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+              <span class="review-card__stars" aria-label={`${r.rating} out of 5 stars`}>
+                {Array.from({ length: r.rating }).map(() => <Icon name="star" size={16} />)}
+              </span>
+              <blockquote>{r.body}</blockquote>
+              <figcaption>
+                <strong>{r.author}</strong>
+                {r.location && <span>{r.location}</span>}
+                {r.source && <small>via {r.source}</small>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <div class="testi-empty card">
+          <Icon name="quote" size={44} class="testi-empty__icon" />
+          <h2>Real reviews, coming here</h2>
+          <p>
+            We're proud of the work we do for South Florida homeowners and businesses.
+            Genuine customer reviews will be published here — and we're always glad to
+            provide references relevant to your specific project.
+          </p>
+          <p class="testi-empty__meta"><Icon name="shield" size={16} /> {site.license.label} · {site.license.number}</p>
+          <div class="btn-row" style="justify-content:center">
+            <a href={site.quoteUrl} class="btn btn--primary" data-track="quote_click">Get a Free Estimate</a>
+            <a href={`tel:${site.phoneHref}`} class="btn btn--secondary" data-track="phone_click"><Icon name="phone" size={18} /> {site.phone}</a>
+          </div>
+          <!--
+            ▶ OWNER: Add your genuine reviews in src/data/reviews.ts. The live
+              site's testimonials could not be imported automatically (the site
+              blocked automated access). Once real reviews with a public profile
+              are in place, set rating/count in src/data/site.ts to enable star
+              proof and AggregateRating schema. See AUDIT-REPORT.md.
+          -->
+        </div>
+      )}
+    </div>
+  </section>
+  <FinalCTA />
+</BaseLayout>
+
+<style>
+  .review-card { display: flex; flex-direction: column; gap: 1rem; }
+  .review-card__stars { display: inline-flex; gap: 2px; color: var(--accent); }
+  .review-card__stars :global(svg) { fill: var(--accent); }
+  .review-card blockquote { font-size: 1.02rem; line-height: 1.65; color: var(--text); flex: 1; }
+  .review-card figcaption { display: flex; flex-direction: column; gap: 0.1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
+  .review-card figcaption strong { color: var(--ink); }
+  .review-card figcaption span { font-size: 0.88rem; color: var(--muted); }
+  .review-card figcaption small { font-size: 0.78rem; color: var(--accent); }
+  .testi-empty { max-width: 640px; margin-inline: auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.85rem; padding: clamp(2rem, 1.5rem + 2vw, 3rem); }
+  .testi-empty :global(.testi-empty__icon) { color: var(--accent); }
+  .testi-empty p { color: var(--muted); max-width: 52ch; }
+  .testi-empty__meta { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent) !important; font-weight: 600; }
+  .testi-empty .btn-row { margin-top: 0.75rem; }
+</style>

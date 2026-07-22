@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import type { RoofingType } from '../data/roofingTypes';
+interface Props { type: RoofingType; delay?: number }
+const { type, delay = 0 } = Astro.props;
+---
+<a
+  href={`/roofing-types/${type.slug}/`}
+  class="rt-card card--hover"
+  data-reveal
+  style={delay ? `--reveal-delay:${delay}ms` : undefined}
+>
+  <div class="rt-card__visual" aria-hidden="true">
+    <Icon name={type.icon} size={40} />
+  </div>
+  <div class="rt-card__body">
+    <h3>{type.label}</h3>
+    <p>{type.summary}</p>
+    <dl class="rt-card__meta">
+      <div><dt>Budget</dt><dd>{type.budget}</dd></div>
+      <div><dt>Maintenance</dt><dd>{type.maintenance}</dd></div>
+    </dl>
+    <span class="rt-card__link">Explore {type.label} <Icon name="arrow-right" size={16} /></span>
+  </div>
+</a>
+
+<style>
+  .rt-card { display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; text-decoration: none; color: inherit; transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+  .rt-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--line-strong); }
+  .rt-card__visual { height: 130px; display: grid; place-items: center; color: var(--accent); background: linear-gradient(160deg, var(--pearl) 0%, var(--pearl-deep) 100%); border-bottom: 1px solid var(--line); }
+  .rt-card__body { padding: 1.4rem; display: flex; flex-direction: column; gap: 0.6rem; }
+  .rt-card__body h3 { font-size: 1.3rem; }
+  .rt-card__body p { color: var(--muted); font-size: 0.94rem; flex: 1; }
+  .rt-card__meta { display: flex; gap: 1.5rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+  .rt-card__meta dt { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .rt-card__meta dd { font-weight: 650; color: var(--ink); font-size: 0.95rem; }
+  .rt-card__link { display: inline-flex; align-items: center; gap: 0.4rem; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+  .rt-card:hover .rt-card__link :global(svg) { transform: translateX(4px); transition: transform 0.25s var(--ease); }
+</style>

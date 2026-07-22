@@ -1,0 +1,31 @@
+---
+import Icon from './Icon.astro';
+import type { ServiceArea } from '../data/serviceAreas';
+import { areaPath } from '../data/serviceAreas';
+interface Props { area: ServiceArea; delay?: number }
+const { area, delay = 0 } = Astro.props;
+---
+<a
+  href={areaPath(area)}
+  class="loc-card card--hover"
+  data-reveal
+  style={delay ? `--reveal-delay:${delay}ms` : undefined}
+>
+  <Icon name="mappin" size={20} class="loc-card__pin" />
+  <span class="loc-card__body">
+    <strong>{area.name}</strong>
+    <small>{area.county.replace(' County', '')}</small>
+  </span>
+  <Icon name="arrow-up-right" size={16} class="loc-card__arrow" />
+</a>
+
+<style>
+  .loc-card { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 1.15rem; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: inherit; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease); }
+  .loc-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--accent-line); }
+  .loc-card :global(.loc-card__pin) { color: var(--accent); flex: none; }
+  .loc-card__body { display: flex; flex-direction: column; line-height: 1.2; flex: 1; }
+  .loc-card__body strong { color: var(--ink); font-size: 1rem; }
+  .loc-card__body small { color: var(--muted); font-size: 0.8rem; }
+  .loc-card :global(.loc-card__arrow) { color: var(--muted); flex: none; transition: color 0.2s, transform 0.2s; }
+  .loc-card:hover :global(.loc-card__arrow) { color: var(--accent); transform: translate(2px, -2px); }
+</style>

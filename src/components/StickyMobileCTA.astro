@@ -1,0 +1,26 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+/** Persistent but unobtrusive Call + Free Estimate bar on mobile only. */
+---
+<div class="sticky-cta" aria-label="Quick contact">
+  <a href={`tel:${site.phoneHref}`} class="sticky-cta__call" data-track="phone_click">
+    <Icon name="phone" size={20} /> Call
+  </a>
+  <a href={site.quoteUrl} class="sticky-cta__quote" data-track="quote_click">
+    Get a Free Estimate
+  </a>
+</div>
+
+<style>
+  .sticky-cta {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
+    display: none; gap: 0.6rem; padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(22,32,46,0.08);
+  }
+  .sticky-cta a { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; font-weight: 650; text-decoration: none; border-radius: var(--radius-pill); padding: 0.85rem; min-height: 48px; }
+  .sticky-cta__call { flex: 0 0 34%; background: var(--ink); color: #fff; }
+  .sticky-cta__quote { flex: 1; background: var(--accent); color: #fff; box-shadow: var(--shadow-accent); }
+  @media (max-width: 1080px) { .sticky-cta { display: flex; } }
+</style>

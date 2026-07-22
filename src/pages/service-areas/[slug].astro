@@ -1,0 +1,14 @@
+---
+import ServiceAreaPage from '../../components/ServiceAreaPage.astro';
+import { serviceAreas } from '../../data/serviceAreas';
+
+export function getStaticPaths() {
+  // Generate every city page EXCEPT ones with a pathOverride (e.g. Aventura,
+  // which keeps its legacy top-level URL /aventura-roofing-contractor/).
+  return serviceAreas
+    .filter((a) => !a.pathOverride)
+    .map((area) => ({ params: { slug: area.slug }, props: { area } }));
+}
+const { area } = Astro.props;
+---
+<ServiceAreaPage area={area} />

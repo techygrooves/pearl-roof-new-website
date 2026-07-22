@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { site } from '../data/site';
+interface Crumb { label: string; href: string }
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  crumbs?: Crumb[];
+  variant?: 'ink' | 'pearl';
+  showCTAs?: boolean;
+  ctaLocation?: string;
+}
+const { eyebrow, title, lead, crumbs, variant = 'ink', showCTAs = true, ctaLocation } = Astro.props;
+const onDark = variant === 'ink';
+---
+<section class:list={['page-hero', `page-hero--${variant}`, { 'on-dark': onDark }]}>
+  <div class="page-hero__pattern" aria-hidden="true"></div>
+  <div class="container page-hero__inner">
+    {crumbs && <Breadcrumbs crumbs={crumbs} onDark={onDark} />}
+    {eyebrow && <span class="eyebrow" set:html={eyebrow} />}
+    <h1 data-reveal>{title}</h1>
+    {lead && <p class="lead" data-reveal style="--reveal-delay:80ms">{lead}</p>}
+    {showCTAs && (
+      <div class="btn-row" data-reveal style="--reveal-delay:160ms">
+        <a href={site.quoteUrl} class="btn btn--primary" data-track="quote_click">Get a Free Estimate</a>
+        <a href={`tel:${site.phoneHref}`} class:list={['btn', 'btn--secondary', { 'btn--on-dark': onDark }]} data-track="phone_click">
+          <Icon name="phone" size={18} /> {site.phone}
+        </a>
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .page-hero { position: relative; overflow: hidden; }
+  .page-hero--ink { background: radial-gradient(120% 140% at 85% -10%, var(--ink-3), var(--ink) 55%); color: var(--text-on-dark); }
+  .page-hero--pearl { background: var(--pearl); border-bottom: 1px solid var(--line); }
+  .page-hero__inner { position: relative; z-index: 1; padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem); max-width: 60rem; }
+  .page-hero__inner .eyebrow { margin-top: 1rem; }
+  .page-hero__inner h1 { max-width: 20ch; }
+  .page-hero__inner .lead { margin-top: 1rem; max-width: 60ch; }
+  .page-hero .btn-row { margin-top: 1.75rem; }
+  .page-hero__pattern {
+    position: absolute; inset: 0; opacity: 0.5;
+    background-image: repeating-linear-gradient(135deg, transparent 0 22px, rgba(201,154,91,0.05) 22px 23px);
+    mask-image: linear-gradient(90deg, transparent, #000 60%);
+  }
+  .page-hero--pearl .page-hero__pattern { background-image: repeating-linear-gradient(135deg, transparent 0 22px, rgba(22,32,46,0.03) 22px 23px); }
+</style>

@@ -1,0 +1,328 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+import { roofingTypes } from '../data/roofingTypes';
+/**
+ * Multi-step quote form.
+ *
+ * SUBMISSION DESTINATION
+ * ──────────────────────
+ * Configured for Netlify Forms out of the box (name="quote", data-netlify,
+ * honeypot). On deploy to Netlify, submissions appear in the Netlify dashboard
+ * and can be emailed to the business — no server code, no exposed credentials.
+ *
+ * ▶ To use a different backend (Formspree, a serverless function, the existing
+ *   WordPress form endpoint, etc.), change `action` below. NEVER put API keys
+ *   or credentials in this client-side file. See README.md.
+ *
+ * ⚠️ AUDIT: the live site's real form-delivery destination could not be
+ * verified from the build environment. Confirm where leads must be delivered
+ * before launch (see AUDIT-REPORT.md).
+ */
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const action = '/'; // Netlify routes by form-name; change for other backends.
+---
+<div class="quote" data-quote>
+  <!-- Progress -->
+  <div class="quote__progress" aria-hidden="true">
+    <div class="quote__bar"><span data-quote-bar style="width:33%"></span></div>
+    <div class="quote__steps">
+      <span class="is-current" data-step-dot="1">1 · Your details</span>
+      <span data-step-dot="2">2 · The project</span>
+      <span data-step-dot="3">3 · Message</span>
+    </div>
+  </div>
+
+  <form
+    class="quote__form"
+    name="quote"
+    method="POST"
+    action={action}
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    enctype="multipart/form-data"
+    data-quote-form
+    novalidate
+  >
+    <input type="hidden" name="form-name" value="quote" />
+    <p class="quote__hp" hidden aria-hidden="true">
+      <label>Don’t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <!-- Step 1 -->
+    <fieldset class="quote__step is-active" data-step="1">
+      <legend class="sr-only">Step 1: Your details</legend>
+      <div class="quote__grid">
+        <div class="field">
+          <label for="q-name">Full name <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="q-name" name="name" type="text" autocomplete="name" required data-validate="required" />
+          <p class="field-error" data-error-for="q-name" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="q-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required data-validate="phone" />
+          <p class="field-error" data-error-for="q-phone" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="q-email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="q-email" name="email" type="email" autocomplete="email" required data-validate="email" />
+          <p class="field-error" data-error-for="q-email" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="q-city">Property city / address</label>
+          <input class="input" id="q-city" name="address" type="text" autocomplete="address-level2" placeholder="e.g. Fort Lauderdale" />
+        </div>
+      </div>
+      <div class="quote__nav">
+        <span></span>
+        <button type="button" class="btn btn--primary" data-next>Continue <Icon name="arrow-right" size={16} /></button>
+      </div>
+    </fieldset>
+
+    <!-- Step 2 -->
+    <fieldset class="quote__step" data-step="2">
+      <legend class="sr-only">Step 2: The project</legend>
+      <div class="field">
+        <span class="field__legend">Property type <span class="req" aria-hidden="true">*</span></span>
+        <div class="chips" role="radiogroup" aria-label="Property type">
+          <label class="chip"><input type="radio" name="property_type" value="Residential" required /> <span>Residential</span></label>
+          <label class="chip"><input type="radio" name="property_type" value="Commercial" /> <span>Commercial</span></label>
+        </div>
+        <p class="field-error" data-error-for="property_type" role="alert" hidden></p>
+      </div>
+      <div class="quote__grid">
+        <div class="field">
+          <label for="q-service">Service needed <span class="req" aria-hidden="true">*</span></label>
+          <select class="select" id="q-service" name="service" required data-validate="required">
+            <option value="">Select a service…</option>
+            {services.map((s) => (<option value={s.label}>{s.label}</option>))}
+            <option value="Not sure">Not sure — need advice</option>
+          </select>
+          <p class="field-error" data-error-for="q-service" role="alert" hidden></p>
+        </div>
+        <div class="field">
+          <label for="q-roof">Roof type (if known)</label>
+          <select class="select" id="q-roof" name="roof_type">
+            <option value="">Select…</option>
+            {roofingTypes.map((t) => (<option value={t.label}>{t.label}</option>))}
+            <option value="Unknown">Not sure</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field__legend">Is this urgent? (active leak / storm damage)</span>
+        <div class="chips" role="radiogroup" aria-label="Urgency">
+          <label class="chip"><input type="radio" name="urgent" value="Yes — urgent" /> <span>Yes, it’s urgent</span></label>
+          <label class="chip"><input type="radio" name="urgent" value="No — planning ahead" /> <span>No, planning ahead</span></label>
+        </div>
+      </div>
+      <div class="quote__nav">
+        <button type="button" class="btn btn--secondary" data-prev>Back</button>
+        <button type="button" class="btn btn--primary" data-next>Continue <Icon name="arrow-right" size={16} /></button>
+      </div>
+    </fieldset>
+
+    <!-- Step 3 -->
+    <fieldset class="quote__step" data-step="3">
+      <legend class="sr-only">Step 3: Message</legend>
+      <div class="field">
+        <span class="field__legend">Preferred contact method</span>
+        <div class="chips" role="radiogroup" aria-label="Preferred contact method">
+          <label class="chip"><input type="radio" name="contact_pref" value="Phone" /> <span>Phone</span></label>
+          <label class="chip"><input type="radio" name="contact_pref" value="Text" /> <span>Text</span></label>
+          <label class="chip"><input type="radio" name="contact_pref" value="Email" /> <span>Email</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="q-message">Tell us about your project</label>
+        <textarea class="textarea" id="q-message" name="message" placeholder="What’s going on with your roof? The more detail, the better we can help."></textarea>
+      </div>
+      {!compact && (
+        <div class="field">
+          <label for="q-file">Add a photo (optional)</label>
+          <input class="input quote__file" id="q-file" name="photo" type="file" accept="image/*" />
+          <p class="hint">A photo of the problem area helps us prepare. Optional.</p>
+        </div>
+      )}
+      <p class="quote__privacy">
+        <Icon name="shield" size={15} /> Your details are used only to prepare your estimate. We never sell your information.
+      </p>
+      <div class="quote__nav">
+        <button type="button" class="btn btn--secondary" data-prev>Back</button>
+        <button type="submit" class="btn btn--primary btn--lg" data-submit data-track="form_complete">
+          <span data-submit-label>Get My Free Estimate</span>
+          <span class="quote__spinner" data-spinner hidden aria-hidden="true"></span>
+        </button>
+      </div>
+    </fieldset>
+
+    <!-- States -->
+    <div class="quote__state quote__state--success" data-success hidden role="status">
+      <span class="quote__state-icon quote__state-icon--ok"><Icon name="check" size={30} /></span>
+      <h3>Thank you — your request is in.</h3>
+      <p>A member of the Pearl Roofing team will be in touch shortly to schedule your free estimate. Need us sooner?</p>
+      <a href={`tel:${site.phoneHref}`} class="btn btn--primary" data-track="phone_click"><Icon name="phone" size={18} /> Call {site.phone}</a>
+    </div>
+    <div class="quote__state quote__state--error" data-error-state hidden role="alert">
+      <span class="quote__state-icon quote__state-icon--err"><Icon name="alert" size={28} /></span>
+      <h3>Something went wrong.</h3>
+      <p>We couldn’t submit your request just now. Please try again, or call us directly and we’ll take care of you.</p>
+      <div class="btn-row" style="justify-content:center">
+        <button type="button" class="btn btn--secondary" data-retry>Try again</button>
+        <a href={`tel:${site.phoneHref}`} class="btn btn--primary" data-track="phone_click"><Icon name="phone" size={18} /> Call {site.phone}</a>
+      </div>
+    </div>
+  </form>
+</div>
+
+<style>
+  .quote { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(1.4rem, 1rem + 1.5vw, 2.25rem); box-shadow: var(--shadow); }
+  .quote__progress { margin-bottom: 1.75rem; }
+  .quote__bar { height: 6px; border-radius: 99px; background: var(--pearl-deep); overflow: hidden; }
+  .quote__bar span { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-bright)); border-radius: 99px; transition: width 0.4s var(--ease); }
+  .quote__steps { display: flex; justify-content: space-between; margin-top: 0.6rem; font-size: 0.78rem; color: var(--muted); font-weight: 600; gap: 0.5rem; }
+  .quote__steps span { transition: color 0.3s; }
+  .quote__steps .is-current { color: var(--accent); }
+
+  .quote__step { border: 0; padding: 0; margin: 0; display: none; animation: stepIn 0.35s var(--ease); }
+  .quote__step.is-active { display: block; }
+  @keyframes stepIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: none; } }
+  /* No-JS fallback: show all steps */
+  .quote__form:not([data-enhanced]) .quote__step { display: block; margin-bottom: 1.5rem; }
+  .quote__form:not([data-enhanced]) .quote__progress { display: none; }
+
+  .quote__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.25rem; }
+  .field { margin-bottom: 1.1rem; }
+  .field__legend { display: block; font-weight: 600; font-size: 0.95rem; color: var(--ink); margin-bottom: 0.5rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .chip { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.7rem 1.1rem; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); cursor: pointer; font-weight: 550; font-size: 0.95rem; transition: all 0.2s var(--ease); min-height: 46px; }
+  .chip:hover { border-color: var(--accent); }
+  .chip:has(input:checked) { background: var(--accent-tint); border-color: var(--accent); color: var(--accent); }
+  .chip:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .quote__file { padding: 0.6rem; }
+
+  .quote__privacy { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--muted); margin-bottom: 1.25rem; }
+  .quote__privacy :global(svg) { color: var(--accent); flex: none; }
+
+  .quote__nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; }
+  .quote__hp { position: absolute; left: -9999px; }
+
+  .quote__spinner { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .quote__state { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; padding: 1rem 0; }
+  .quote__state-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; }
+  .quote__state-icon--ok { background: var(--success-bg); color: var(--success); }
+  .quote__state-icon--err { background: var(--error-bg); color: var(--error); }
+  .quote__state h3 { font-size: 1.5rem; }
+  .quote__state p { color: var(--muted); max-width: 44ch; }
+
+  @media (max-width: 540px) { .quote__grid { grid-template-columns: 1fr; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-quote]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-quote-form]')!;
+    const steps = Array.from(root.querySelectorAll<HTMLElement>('.quote__step'));
+    const bar = root.querySelector<HTMLElement>('[data-quote-bar]');
+    const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-step-dot]'));
+    const successEl = root.querySelector<HTMLElement>('[data-success]');
+    const errorEl = root.querySelector<HTMLElement>('[data-error-state]');
+    let current = 0;
+    form.setAttribute('data-enhanced', '');
+
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRe = /[0-9]{7,}/;
+
+    const showError = (field: HTMLElement, msg: string) => {
+      const input = field.querySelector<HTMLElement>('.input, .select, .textarea');
+      input?.setAttribute('aria-invalid', 'true');
+      const err = field.parentElement?.querySelector<HTMLElement>(`[data-error-for="${input?.id}"]`)
+        ?? root.querySelector<HTMLElement>(`[data-error-for="${input?.id}"]`);
+      if (err) { err.textContent = msg; err.hidden = false; }
+    };
+    const clearError = (input: HTMLElement) => {
+      input.removeAttribute('aria-invalid');
+      const err = root.querySelector<HTMLElement>(`[data-error-for="${(input as HTMLInputElement).id}"]`);
+      if (err) { err.hidden = true; }
+    };
+
+    const validateStep = (stepEl: HTMLElement): boolean => {
+      let ok = true;
+      stepEl.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[required], [data-validate]').forEach((el) => {
+        const field = el.closest('.field') as HTMLElement;
+        const val = (el as HTMLInputElement).value.trim();
+        const type = (el as HTMLElement).dataset.validate;
+        clearError(el);
+        if ((el as HTMLInputElement).required && !val) { showError(field, 'This field is required.'); ok = false; return; }
+        if (type === 'email' && val && !emailRe.test(val)) { showError(field, 'Please enter a valid email.'); ok = false; }
+        if (type === 'phone' && val && !phoneRe.test(val)) { showError(field, 'Please enter a valid phone number.'); ok = false; }
+      });
+      // radio groups marked required
+      const radios = stepEl.querySelectorAll<HTMLInputElement>('input[type="radio"][required]');
+      if (radios.length) {
+        const name = radios[0].name;
+        const checked = stepEl.querySelector(`input[name="${name}"]:checked`);
+        const errEl = root.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+        if (!checked) { if (errEl) { errEl.textContent = 'Please choose an option.'; errEl.hidden = false; } ok = false; }
+        else if (errEl) errEl.hidden = true;
+      }
+      return ok;
+    };
+
+    const goTo = (i: number) => {
+      steps[current].classList.remove('is-active');
+      current = i;
+      steps[current].classList.add('is-active');
+      if (bar) bar.style.width = `${((current + 1) / steps.length) * 100}%`;
+      dots.forEach((d, di) => d.classList.toggle('is-current', di === current));
+      steps[current].querySelector<HTMLElement>('input, select, textarea')?.focus();
+      root.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    root.querySelectorAll<HTMLButtonElement>('[data-next]').forEach((b) =>
+      b.addEventListener('click', () => { if (validateStep(steps[current])) goTo(Math.min(current + 1, steps.length - 1)); }),
+    );
+    root.querySelectorAll<HTMLButtonElement>('[data-prev]').forEach((b) =>
+      b.addEventListener('click', () => goTo(Math.max(current - 1, 0))),
+    );
+
+    // Track form start on first interaction
+    let started = false;
+    form.addEventListener('input', () => {
+      if (!started) { started = true; (window as any).trackEvent?.('form_start'); }
+    }, { once: false });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validateStep(steps[current])) return;
+      const submitBtn = root.querySelector<HTMLButtonElement>('[data-submit]')!;
+      const spinner = root.querySelector<HTMLElement>('[data-spinner]');
+      const label = root.querySelector<HTMLElement>('[data-submit-label]');
+      submitBtn.disabled = true;
+      if (spinner) spinner.hidden = false;
+      if (label) label.textContent = 'Sending…';
+      try {
+        const data = new FormData(form);
+        const res = await fetch(form.getAttribute('action') || '/', { method: 'POST', body: data });
+        if (!res.ok) throw new Error('bad status');
+        steps.forEach((s) => (s.style.display = 'none'));
+        root.querySelector<HTMLElement>('.quote__progress')!.style.display = 'none';
+        if (successEl) successEl.hidden = false;
+        (window as any).trackEvent?.('form_complete');
+      } catch (err) {
+        submitBtn.disabled = false;
+        if (spinner) spinner.hidden = true;
+        if (label) label.textContent = 'Get My Free Estimate';
+        if (errorEl) errorEl.hidden = false;
+      }
+    });
+
+    root.querySelector<HTMLButtonElement>('[data-retry]')?.addEventListener('click', () => {
+      if (errorEl) errorEl.hidden = true;
+    });
+  });
+</script>

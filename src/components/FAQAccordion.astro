@@ -1,0 +1,56 @@
+---
+import Icon from './Icon.astro';
+interface FAQ { q: string; a: string }
+interface Props { faqs: FAQ[]; idBase?: string }
+const { faqs, idBase = 'faq' } = Astro.props;
+---
+<div class="faq" data-faq>
+  {faqs.map((f, i) => (
+    <div class="faq__item">
+      <h3 class="faq__q">
+        <button type="button" aria-expanded="false" aria-controls={`${idBase}-panel-${i}`} id={`${idBase}-btn-${i}`} class="faq__trigger">
+          <span>{f.q}</span>
+          <Icon name="chevron-down" size={20} class="faq__chev" />
+        </button>
+      </h3>
+      <div id={`${idBase}-panel-${i}`} role="region" aria-labelledby={`${idBase}-btn-${i}`} class="faq__panel" hidden>
+        <div class="faq__answer"><p>{f.a}</p></div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .faq { display: flex; flex-direction: column; gap: 0.75rem; }
+  .faq__item { border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); overflow: hidden; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease); }
+  .faq__item:has([aria-expanded='true']) { border-color: var(--accent-line); box-shadow: var(--shadow-sm); }
+  .faq__q { margin: 0; }
+  .faq__trigger { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; text-align: left; padding: 1.15rem 1.35rem; font-family: var(--font-body); font-size: 1.05rem; font-weight: 600; color: var(--ink); }
+  .faq__trigger:hover { color: var(--accent); }
+  .faq__chev { flex: none; color: var(--accent); transition: transform 0.3s var(--ease); }
+  .faq__trigger[aria-expanded='true'] .faq__chev { transform: rotate(180deg); }
+  /* Collapsed panels use [hidden] (display:none) so their content is removed
+     from the tab order and the accessibility tree — no focusable hidden links. */
+  .faq__panel:not([hidden]) .faq__answer { animation: faqReveal 0.28s var(--ease); }
+  .faq__answer p { padding: 0 1.35rem 1.25rem; color: var(--muted); line-height: 1.7; }
+  @keyframes faqReveal {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq__panel:not([hidden]) .faq__answer { animation: none; }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-faq]').forEach((faq) => {
+    faq.querySelectorAll<HTMLButtonElement>('.faq__trigger').forEach((btn) => {
+      const panel = document.getElementById(btn.getAttribute('aria-controls')!);
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        if (panel) panel.hidden = open;
+      });
+    });
+  });
+</script>

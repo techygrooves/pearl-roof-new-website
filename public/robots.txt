@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Legacy WordPress paths that should never be indexed
+Disallow: /wp-admin/
+Disallow: /wp-includes/
+Disallow: /?s=
+Disallow: /search/
+
+Sitemap: https://pearlroof.com/sitemap.xml
