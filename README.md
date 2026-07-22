@@ -20,10 +20,20 @@ the file as long as you're online.
 - **Responsive & accessible:** mobile menu, sticky mobile Call/Estimate bar, skip
   link, keyboard-focusable controls, and `prefers-reduced-motion` support.
 
-## What's placeholder
+## Images & video
+
+- **Images:** royalty-free [Unsplash](https://unsplash.com) stock photos of homes,
+  loaded via `images.unsplash.com`. Each `<img>` has an `onerror` fallback to a
+  [picsum.photos](https://picsum.photos) image, so a real photo always shows even
+  if a source URL changes. Swap these for **authentic Pearl Roofing project
+  photos** before launch (replace the `src` on each `<img>`).
+- **Video:** the "Watch" section embeds a YouTube video
+  (`https://www.youtube.com/watch?v=vuBdKx3h5m0`) via a responsive, lazy-loaded
+  privacy-friendly (`youtube-nocookie.com`) iframe.
+
+## What's still placeholder
 
 - All navigation/footer links → `#`
-- Hero, project and team images → styled placeholder blocks (swap in real photos)
 - Testimonials → clearly-marked placeholder quotes
 - The "years of experience" badge and rating → labelled placeholders
 - Business details shown (phone `(954) 599-5555`, license `#CCC1334713`,
