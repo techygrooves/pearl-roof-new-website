@@ -1,24 +1,15 @@
-# build output
-dist/
-.output/
-
-# dependencies
+# dependencies (only used if you later compile Tailwind locally)
 node_modules/
 
-# astro
-.astro/
+# build output (if you compile Tailwind)
+assets/tailwind.css
 
-# env / secrets — never commit form credentials, API keys, tokens
-.env
-.env.*
-!.env.example
-
-# logs & os
-*.log
-npm-debug.log*
+# os / editor
 .DS_Store
 Thumbs.db
-
-# editor
 .vscode/
 .idea/
+*.log
+
+# local screenshot/preview scratch
+_preview.html
