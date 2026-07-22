@@ -1,0 +1,12 @@
+---
+// Aventura keeps its legacy top-level canonical URL: /aventura-roofing-contractor/
+// (all other cities live under /service-areas/). This preserves the existing URL.
+//
+// ⚠️ AUDIT FIX: the live Aventura page carried a "Miramar" browser <title>.
+// This page's title comes from the Aventura entry in serviceAreas.ts, which is
+// correctly set to "Aventura Roofing Contractor | Pearl Roofing".
+import ServiceAreaPage from '../components/ServiceAreaPage.astro';
+import { areaMap } from '../data/serviceAreas';
+const area = areaMap['aventura-roofing-contractor'];
+---
+<ServiceAreaPage area={area} />

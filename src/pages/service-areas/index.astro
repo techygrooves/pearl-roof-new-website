@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import PageHero from '../../components/PageHero.astro';
+import LocationCard from '../../components/LocationCard.astro';
+import FinalCTA from '../../components/FinalCTA.astro';
+import { serviceAreas } from '../../data/serviceAreas';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const crumbs = [ { label: 'Home', href: '/' }, { label: 'Service Areas', href: '/service-areas/' } ];
+const miamiDade = serviceAreas.filter((a) => a.county === 'Miami-Dade County');
+const broward = serviceAreas.filter((a) => a.county === 'Broward County');
+const title = 'South Florida Service Areas | Pearl Roofing';
+const description = `Pearl Roofing serves ${serviceAreas.length}+ communities across Miami-Dade and Broward — from Miami and Fort Lauderdale to Weston, Aventura and beyond. Find your city.`;
+---
+<BaseLayout title={title} description={description} canonical="/service-areas/" schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero
+    eyebrow="Service Areas"
+    title="Roofing across South Florida"
+    lead={`We serve ${serviceAreas.length}+ communities across Miami-Dade and Broward counties. Find your city below for local roofing services and a free estimate.`}
+    crumbs={crumbs}
+    variant="ink"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="area-county">
+        <div class="area-county__head">
+          <h2><Icon name="mappin" size={22} /> Miami-Dade County</h2>
+          <span class="rule" style="flex:1"></span>
+        </div>
+        <div class="grid grid-4 areas-grid">
+          {miamiDade.map((a, i) => (<LocationCard area={a} delay={i * 30} />))}
+        </div>
+      </div>
+
+      <div class="area-county">
+        <div class="area-county__head">
+          <h2><Icon name="mappin" size={22} /> Broward County</h2>
+          <span class="rule" style="flex:1"></span>
+        </div>
+        <div class="grid grid-4 areas-grid">
+          {broward.map((a, i) => (<LocationCard area={a} delay={i * 30} />))}
+        </div>
+      </div>
+
+      <p class="area-more">
+        Don’t see your city? We serve communities throughout South Florida —
+        <a href="/contact/">get in touch</a> and we’ll confirm we cover your area.
+      </p>
+    </div>
+  </section>
+
+  <FinalCTA />
+</BaseLayout>
+
+<style>
+  .area-county + .area-county { margin-top: 3rem; }
+  .area-county__head { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.5rem; }
+  .area-county__head h2 { display: flex; align-items: center; gap: 0.6rem; font-size: var(--fs-h3); white-space: nowrap; }
+  .area-county__head h2 :global(svg) { color: var(--accent); }
+  .areas-grid { --gap: 1rem; }
+  .area-more { text-align: center; margin-top: 3rem; color: var(--muted); }
+</style>

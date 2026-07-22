@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import Stats from '../components/Stats.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import { site } from '../data/site';
+import { services } from '../data/services';
+import { serviceAreas } from '../data/serviceAreas';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [ { label: 'Home', href: '/' }, { label: 'About', href: '/about/' } ];
+const title = 'About Pearl Roofing | South Florida Roofing Experts';
+const description = 'Pearl Roofing is a licensed, local South Florida roofing contractor built on honest advice, quality workmanship and clear communication. Learn about our approach.';
+
+const values = [
+  { icon: 'clipboard', title: 'Honesty first', text: 'We tell you the truth about your roof — repair when a repair makes sense, replace only when it’s genuinely needed.' },
+  { icon: 'hammer', title: 'Quality workmanship', text: 'The details determine how long a roof lasts. We install to code, to manufacturer standards, and to our own high bar.' },
+  { icon: 'mappin', title: 'Local commitment', text: `We’re based in ${site.address.city} and serve our South Florida neighbors. Our reputation is built one roof at a time.` },
+  { icon: 'route', title: 'Clear communication', text: 'Written estimates, straight answers and no surprises — from the first call to the final walkthrough.' },
+];
+const stats = [
+  { value: services.length, label: 'Roofing services' },
+  { value: serviceAreas.length, suffix: '+', label: 'Cities served' },
+  { value: 4, label: 'Roof systems' },
+  { value: 2, label: 'Counties covered' },
+];
+---
+<BaseLayout title={title} description={description} canonical="/about/" schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero
+    eyebrow="About Pearl Roofing"
+    title="A South Florida roofer built on trust"
+    lead="Pearl Roofing is a licensed, local roofing contractor serving homes and businesses across Miami-Dade and Broward — with a simple promise: do the job right, and be straight with people."
+    crumbs={crumbs}
+    variant="ink"
+  />
+
+  <section class="section">
+    <div class="container about-intro">
+      <div class="prose">
+        <span class="eyebrow">Who we are</span>
+        <h2>Roofing done properly, explained plainly</h2>
+        <p>Pearl Roofing was built around a straightforward idea: a roofing company should be someone you can actually trust. Roofing is a major investment, and it’s an area where homeowners are too often oversold or under-served. We set out to be the opposite.</p>
+        <p>As a licensed Florida roofing contractor ({site.license.number}) based in {site.address.city}, we serve South Florida homeowners, businesses, property managers and HOA communities across Miami-Dade and Broward. We install and repair tile, shingle, metal and flat roofing systems, and we bring the same standards to a single-shingle repair as to a full commercial re-roof.</p>
+        <p>What sets us apart isn’t a slogan — it’s how we work. We inspect thoroughly, recommend honestly, install carefully and communicate clearly. When a repair is the smart call, we say so. When a roof genuinely needs replacing, we explain exactly why.</p>
+      </div>
+      <div class="about-cred card">
+        <p class="about-cred__title">Credentials</p>
+        <ul role="list">
+          <li><Icon name="shield" size={18} /> <span><strong>Licensed &amp; insured</strong><small>FL license {site.license.number}</small></span></li>
+          <li><Icon name="mappin" size={18} /> <span><strong>Based locally</strong><small>{site.address.city}, {site.address.region}</small></span></li>
+          <li><Icon name="building" size={18} /> <span><strong>Residential &amp; commercial</strong><small>Homes, HOAs &amp; businesses</small></span></li>
+          <li><Icon name="layers" size={18} /> <span><strong>All roof systems</strong><small>Tile · Shingle · Metal · Flat</small></span></li>
+        </ul>
+        <a href={site.quoteUrl} class="btn btn--primary btn--block" data-track="quote_click">Get a Free Estimate</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--pearl">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow eyebrow--center">Our values</span>
+        <h2>What you can expect from us</h2>
+      </div>
+      <div class="grid grid-4">
+        {values.map((v, i) => (
+          <div class="value-card card card--hover" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <span class="value-card__icon"><Icon name={v.icon} size={24} /></span>
+            <h3>{v.title}</h3>
+            <p>{v.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <Stats stats={stats} />
+    </div>
+  </section>
+
+  <section class="section section--ink on-dark about-note">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <Icon name="quote" size={40} class="about-note__icon" />
+        <h2>Our commitment to South Florida</h2>
+        <p class="lead mx-auto">Every roof we install protects a family, a business or a community. That responsibility is exactly why we don’t cut corners — and why so much of our work comes from neighbors referring neighbors.</p>
+        <div class="btn-row" style="justify-content:center;margin-top:1.5rem">
+          <a href={site.quoteUrl} class="btn btn--primary" data-track="quote_click">Get a Free Estimate</a>
+          <a href="/gallery/" class="btn btn--secondary btn--on-dark">View Our Work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FinalCTA />
+</BaseLayout>
+
+<style>
+  .about-intro { display: grid; grid-template-columns: 1.5fr 1fr; gap: 3rem; align-items: start; }
+  .prose .eyebrow { margin-bottom: 0.6rem; }
+  .prose h2 { margin-bottom: 1rem; }
+  .prose p { color: var(--text); margin-bottom: 1rem; max-width: 62ch; }
+  .about-cred { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .about-cred__title { font-family: var(--font-display); font-size: 1.25rem; color: var(--ink); margin-bottom: 1rem; }
+  .about-cred ul { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.25rem; }
+  .about-cred li { display: flex; gap: 0.7rem; align-items: flex-start; }
+  .about-cred li :global(svg) { color: var(--accent); flex: none; margin-top: 3px; }
+  .about-cred li span { display: flex; flex-direction: column; }
+  .about-cred li strong { color: var(--ink); }
+  .about-cred li small { color: var(--muted); font-size: 0.85rem; }
+  .value-card { display: flex; flex-direction: column; gap: 0.6rem; }
+  .value-card__icon { display: inline-flex; padding: 0.8rem; border-radius: var(--radius); background: var(--accent-tint); color: var(--accent); width: fit-content; }
+  .value-card h3 { font-size: 1.15rem; }
+  .value-card p { color: var(--muted); font-size: 0.94rem; }
+  .about-note :global(.about-note__icon) { color: var(--accent-bright); margin-inline: auto; }
+  @media (max-width: 900px) { .about-intro { grid-template-columns: 1fr; } .about-cred { position: static; } }
+</style>

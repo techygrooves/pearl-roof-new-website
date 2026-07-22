@@ -1,0 +1,120 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, formattedAddress } from '../data/site';
+import { footerColumns } from '../data/nav';
+
+const year = new Date().getFullYear();
+const socials = [
+  { key: 'facebook', icon: 'facebook', label: 'Facebook' },
+  { key: 'instagram', icon: 'instagram', label: 'Instagram' },
+  { key: 'linkedin', icon: 'linkedin', label: 'LinkedIn' },
+  { key: 'youtube', icon: 'youtube', label: 'YouTube' },
+] as const;
+const activeSocials = socials.filter((s) => (site.social as Record<string, string>)[s.key]);
+---
+<footer class="footer on-dark">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Logo variant="light" />
+        <p class="footer__tagline">{site.shortDescription}</p>
+        <div class="footer__contact">
+          <a href={`tel:${site.phoneHref}`} data-track="phone_click"><Icon name="phone" size={18} /> {site.phone}</a>
+          <a href={`mailto:${site.email}`}><Icon name="mail" size={18} /> {site.email}</a>
+          <span><Icon name="mappin" size={18} /> {formattedAddress}</span>
+        </div>
+        <p class="footer__license"><Icon name="shield" size={16} /> {site.license.label} · {site.license.number}</p>
+        {activeSocials.length > 0 && (
+          <div class="footer__social">
+            {activeSocials.map((s) => (
+              <a href={(site.social as Record<string, string>)[s.key]} aria-label={s.label} rel="noopener" target="_blank">
+                <Icon name={s.icon} size={20} />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="footer__links">
+        {footerColumns.map((col) => (
+          <nav class="footer__col" aria-label={col.heading}>
+            <p class="footer__heading">{col.heading}</p>
+            <ul role="list">
+              {col.links.map((l) => (<li><a href={l.href}>{l.label}</a></li>))}
+            </ul>
+          </nav>
+        ))}
+      </div>
+
+      <div class="footer__cta-card">
+        <p class="footer__cta-eyebrow">Free · No obligation</p>
+        <p class="footer__cta-title">Ready for a stronger roof?</p>
+        <p class="footer__cta-text">Get a free estimate from a licensed South Florida roofing contractor.</p>
+        <a href={site.quoteUrl} class="btn btn--primary btn--block" data-track="quote_click">Get a Free Estimate</a>
+        <a href={`tel:${site.phoneHref}`} class="btn btn--secondary btn--block btn--on-dark" data-track="phone_click">
+          <Icon name="phone" size={18} /> Call Now
+        </a>
+      </div>
+    </div>
+
+    <div class="footer__hours">
+      {site.hours.map((h) => (
+        <span><strong>{h.days}:</strong> {h.hours}</span>
+      ))}
+    </div>
+
+    <hr class="rule" />
+    <div class="footer__bottom">
+      <p>© {year} {site.legalName}. All rights reserved.</p>
+      <nav class="footer__legal" aria-label="Legal">
+        <a href="/contact/">Contact</a>
+        <a href="/free-roofing-quote/">Free Quote</a>
+        <a href="/service-areas/">Service Areas</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--ink-bg); color: var(--muted-on-dark); padding-block: clamp(3rem, 2.5rem + 2vw, 5rem) 2rem; }
+  .footer__top { display: grid; grid-template-columns: 1.4fr 2fr 1fr; gap: 3rem; }
+  .footer__tagline { margin-top: 1.1rem; max-width: 30ch; color: var(--muted-on-dark); }
+  .footer__contact { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 1.3rem; }
+  .footer__contact a, .footer__contact span { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-on-dark); text-decoration: none; font-size: 0.95rem; }
+  .footer__contact a:hover { color: var(--accent-bright); }
+  .footer__contact :global(svg) { color: var(--accent-bright); flex: none; }
+  .footer__license { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.1rem; font-size: 0.85rem; color: var(--accent-bright); font-weight: 600; }
+  .footer__social { display: flex; gap: 0.6rem; margin-top: 1.3rem; }
+  .footer__social a { display: inline-flex; padding: 0.5rem; border: 1px solid var(--line-on-dark); border-radius: 50%; color: var(--text-on-dark); transition: all 0.2s var(--ease); }
+  .footer__social a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .footer__links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .footer__heading { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; color: #fff; margin-bottom: 1rem; }
+  .footer__col ul { display: flex; flex-direction: column; gap: 0.55rem; }
+  .footer__col a { color: var(--muted-on-dark); text-decoration: none; font-size: 0.95rem; }
+  .footer__col a:hover { color: var(--accent-bright); }
+
+  .footer__cta-card { background: linear-gradient(165deg, var(--ink-2), var(--ink-3)); border: 1px solid var(--line-on-dark); border-radius: var(--radius-lg); padding: 1.75rem; display: flex; flex-direction: column; gap: 0.7rem; height: fit-content; }
+  .footer__cta-eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-bright); font-weight: 700; }
+  .footer__cta-title { font-family: var(--font-display); font-size: 1.35rem; color: #fff; }
+  .footer__cta-text { font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .footer__cta-card .btn { margin-top: 0; }
+
+  .footer__hours { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 2.5rem; padding: 1rem 0; font-size: 0.9rem; color: var(--muted-on-dark); border-top: 1px solid var(--line-on-dark); }
+  .footer__hours strong { color: #fff; }
+
+  .footer__bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; font-size: 0.85rem; flex-wrap: wrap; }
+  .footer__legal { display: flex; gap: 1.25rem; }
+  .footer__legal a { color: var(--muted-on-dark); text-decoration: none; }
+  .footer__legal a:hover { color: var(--accent-bright); }
+
+  @media (max-width: 1000px) {
+    .footer__top { grid-template-columns: 1fr 1fr; }
+    .footer__cta-card { grid-column: 1 / -1; order: 3; }
+  }
+  @media (max-width: 640px) {
+    .footer__top { grid-template-columns: 1fr; gap: 2.25rem; }
+    .footer__links { grid-template-columns: 1fr 1fr; }
+  }
+</style>

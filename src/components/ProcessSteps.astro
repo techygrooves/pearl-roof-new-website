@@ -1,0 +1,31 @@
+---
+interface Step { title: string; body: string }
+interface Props { steps: Step[]; onDark?: boolean }
+const { steps, onDark = false } = Astro.props;
+---
+<ol class:list={['process', { 'on-dark': onDark }]} role="list">
+  {steps.map((s, i) => (
+    <li class="process__step" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+      <span class="process__num">{String(i + 1).padStart(2, '0')}</span>
+      <div class="process__body">
+        <h3>{s.title}</h3>
+        <p>{s.body}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; counter-reset: step; }
+  .process__step { position: relative; padding-top: 1.5rem; }
+  .process__step::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--line); }
+  .process__step::after { content: ''; position: absolute; top: -3px; left: 0; width: 40px; height: 8px; background: var(--accent); border-radius: 99px; }
+  .process__num { font-family: var(--font-display); font-size: 2.2rem; font-weight: 600; color: var(--accent); line-height: 1; }
+  .on-dark .process__num { color: var(--accent-bright); }
+  .process__body h3 { font-size: 1.15rem; margin-block: 0.6rem 0.4rem; }
+  .process__body p { font-size: 0.94rem; color: var(--muted); line-height: 1.6; }
+  .on-dark .process__body p { color: var(--muted-on-dark); }
+  .on-dark .process__step::before { background: var(--line-on-dark); }
+  @media (max-width: 900px) { .process { grid-template-columns: 1fr 1fr; gap: 1.75rem; } }
+  @media (max-width: 520px) { .process { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+const title = 'Page Not Found | Pearl Roofing';
+const description = 'The page you’re looking for couldn’t be found. Explore Pearl Roofing’s South Florida roofing services or get a free estimate.';
+const links = [
+  { label: 'Roofing Services', href: '/services/' },
+  { label: 'Service Areas', href: '/service-areas/' },
+  { label: 'Roofing Types', href: '/roofing-types/' },
+  { label: 'Get a Free Estimate', href: '/free-roofing-quote/' },
+];
+---
+<BaseLayout title={title} description={description} noindex={true}>
+  <section class="nf section--ink on-dark">
+    <div class="container nf__inner">
+      <span class="nf__code">404</span>
+      <h1>We couldn’t find that page</h1>
+      <p class="lead">The page may have moved or no longer exists. Here are some helpful places to go instead.</p>
+      <div class="nf__links">
+        {links.map((l) => (<a href={l.href} class="nf__link">{l.label} <Icon name="arrow-right" size={16} /></a>))}
+      </div>
+      <div class="btn-row" style="justify-content:center;margin-top:2rem">
+        <a href="/" class="btn btn--primary">Back to home</a>
+        <a href={`tel:${site.phoneHref}`} class="btn btn--secondary btn--on-dark" data-track="phone_click"><Icon name="phone" size={18} /> {site.phone}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf { min-height: 70vh; display: grid; place-items: center; text-align: center; }
+  .nf__inner { max-width: 640px; }
+  .nf__code { font-family: var(--font-display); font-size: clamp(4rem, 3rem + 6vw, 7rem); font-weight: 600; color: var(--accent-bright); line-height: 1; display: block; }
+  .nf h1 { margin-block: 0.5rem 1rem; }
+  .nf__links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 2rem; }
+  .nf__link { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.7rem 1.15rem; border: 1px solid var(--line-on-dark); border-radius: var(--radius-pill); color: var(--text-on-dark); text-decoration: none; font-weight: 600; font-size: 0.92rem; transition: all 0.2s var(--ease); }
+  .nf__link:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+</style>

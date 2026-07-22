@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site, formattedAddress } from '../data/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [ { label: 'Home', href: '/' }, { label: 'Contact', href: '/contact/' } ];
+const title = 'Contact Pearl Roofing | South Florida Roofing Contractor';
+const description = `Contact Pearl Roofing in ${site.address.city}, FL. Call ${site.phone} or request a free roofing estimate online. Serving Miami-Dade & Broward.`;
+---
+<BaseLayout title={title} description={description} canonical="/contact/" schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero
+    eyebrow="Contact"
+    title="Let’s talk about your roof"
+    lead="Call us, or send a message and we’ll get right back to you. Free estimates, honest advice, no pressure."
+    crumbs={crumbs}
+    variant="ink"
+    showCTAs={false}
+  />
+
+  <section class="section">
+    <div class="container contact-layout">
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-item__icon"><Icon name="phone" size={22} /></span>
+          <div>
+            <h2>Call us</h2>
+            <a href={`tel:${site.phoneHref}`} class="contact-item__lg" data-track="phone_click">{site.phone}</a>
+            <p>The fastest way to reach us — especially for urgent roofing issues.</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item__icon"><Icon name="mail" size={22} /></span>
+          <div>
+            <h2>Email</h2>
+            <a href={`mailto:${site.email}`} class="contact-item__lg">{site.email}</a>
+            <p>For questions, documents or non-urgent inquiries.</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item__icon"><Icon name="mappin" size={22} /></span>
+          <div>
+            <h2>Location</h2>
+            <p class="contact-item__lg contact-item__addr">{formattedAddress}</p>
+            <p>Proudly based in {site.address.city}, serving all of South Florida.</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-item__icon"><Icon name="clock" size={22} /></span>
+          <div>
+            <h2>Hours</h2>
+            <ul class="contact-hours" role="list">
+              {site.hours.map((h) => (<li><strong>{h.days}</strong><span>{h.hours}</span></li>))}
+            </ul>
+            {site.emergencyAvailable && <p class="contact-emergency"><Icon name="alert" size={15} /> Emergency roofing available — call anytime.</p>}
+          </div>
+        </div>
+        <p class="contact-lic"><Icon name="shield" size={16} /> {site.license.label} · License {site.license.number}</p>
+      </div>
+
+      <div class="contact-form">
+        <h2>Request a free estimate</h2>
+        <QuoteForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- Map: drop in a real embed / static map for the office location. -->
+  <section class="section--tight">
+    <div class="container">
+      <div class="contact-map" aria-label="Service area map placeholder">
+        <div class="contact-map__inner">
+          <Icon name="mappin" size={32} />
+          <p><strong>Serving South Florida</strong><br />Miami-Dade &amp; Broward counties</p>
+          <!-- ▶ Replace with a real map embed or static map image for the office. -->
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3.5rem; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.75rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-item__icon { display: inline-flex; padding: 0.75rem; border-radius: var(--radius); background: var(--accent-tint); color: var(--accent); flex: none; }
+  .contact-item h2 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+  .contact-item p { color: var(--muted); font-size: 0.92rem; margin-top: 0.25rem; }
+  .contact-item__lg { font-size: 1.25rem; font-weight: 650; color: var(--ink); text-decoration: none; }
+  a.contact-item__lg:hover { color: var(--accent); }
+  .contact-item__addr { font-family: var(--font-display); }
+  .contact-hours { display: flex; flex-direction: column; gap: 0.3rem; }
+  .contact-hours li { display: flex; justify-content: space-between; gap: 1rem; max-width: 260px; }
+  .contact-hours strong { color: var(--ink); }
+  .contact-hours span { color: var(--muted); }
+  .contact-emergency { display: flex; align-items: center; gap: 0.4rem; color: #c0432f !important; font-weight: 600; margin-top: 0.5rem; }
+  .contact-lic { display: flex; align-items: center; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+  .contact-form > h2 { margin-bottom: 1.25rem; }
+  .contact-map__inner { display: grid; place-items: center; text-align: center; gap: 0.5rem; min-height: 260px; background: linear-gradient(150deg, var(--pearl), var(--pearl-deep)); border: 1px solid var(--line); border-radius: var(--radius-lg); color: var(--ink); }
+  .contact-map__inner :global(svg) { color: var(--accent); }
+  @media (max-width: 900px) { .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; } }
+</style>

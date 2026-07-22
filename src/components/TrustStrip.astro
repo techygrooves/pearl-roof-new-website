@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { site, hasVerifiedReviews } from '../data/site';
+/** Licensing / insurance / reviews / local-experience trust strip. */
+const items = [
+  { icon: 'shield', title: 'Licensed & Insured', text: `FL license ${site.license.number}` },
+  { icon: 'mappin', title: 'South Florida Local', text: `Based in ${site.address.city}` },
+  { icon: 'building', title: 'Residential & Commercial', text: 'Homes, HOAs & businesses' },
+  hasVerifiedReviews
+    ? { icon: 'star', title: `${site.reviews.rating} Star Rated`, text: `${site.reviews.count}+ reviews` }
+    : { icon: 'check-circle', title: 'Free Estimates', text: 'No-obligation quotes' },
+];
+---
+<div class="trust-strip">
+  <div class="container trust-strip__inner">
+    {items.map((it) => (
+      <div class="trust-strip__item">
+        <span class="trust-strip__icon"><Icon name={it.icon} size={22} /></span>
+        <span class="trust-strip__text">
+          <strong>{it.title}</strong>
+          <small>{it.text}</small>
+        </span>
+      </div>
+    ))}
+  </div>
+</div>
+
+<style>
+  .trust-strip { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .trust-strip__inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; padding-block: 1.25rem; }
+  .trust-strip__item { display: flex; align-items: center; gap: 0.85rem; }
+  .trust-strip__icon { display: inline-flex; padding: 0.6rem; border-radius: 50%; background: var(--accent-tint); color: var(--accent); flex: none; }
+  .trust-strip__text { display: flex; flex-direction: column; line-height: 1.25; }
+  .trust-strip__text strong { color: var(--ink); font-size: 0.98rem; }
+  .trust-strip__text small { color: var(--muted); font-size: 0.82rem; }
+  @media (max-width: 780px) {
+    .trust-strip__inner { grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+  }
+  @media (max-width: 400px) {
+    .trust-strip__text small { display: none; }
+  }
+</style>

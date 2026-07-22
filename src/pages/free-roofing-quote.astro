@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import { site } from '../data/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const crumbs = [ { label: 'Home', href: '/' }, { label: 'Free Roofing Quote', href: '/free-roofing-quote/' } ];
+const title = 'Get a Free Roofing Quote | Pearl Roofing South Florida';
+const description = 'Request your free, no-obligation roofing estimate from Pearl Roofing. Licensed South Florida roofing contractor serving Miami-Dade & Broward. Fast response.';
+const trust = [
+  { icon: 'shield', text: 'Licensed & insured' },
+  { icon: 'clock', text: 'Fast response' },
+  { icon: 'check-circle', text: 'No obligation' },
+  { icon: 'mappin', text: 'South Florida local' },
+];
+---
+<BaseLayout title={title} description={description} canonical="/free-roofing-quote/" schema={[breadcrumbSchema(crumbs)]}>
+  <section class="quote-page section--ink on-dark">
+    <div class="container quote-page__inner">
+      <div class="quote-page__intro">
+        <Breadcrumbs crumbs={crumbs} onDark />
+        <span class="eyebrow" style="margin-top:1rem">Free Estimate</span>
+        <h1>Get your free roofing estimate</h1>
+        <p class="lead">Tell us a little about your project and a member of the Pearl Roofing team will get back to you to schedule your free, no-obligation estimate.</p>
+        <ul class="quote-page__trust" role="list">
+          {trust.map((t) => (<li><Icon name={t.icon} size={18} /> {t.text}</li>))}
+        </ul>
+        <div class="quote-page__or card">
+          <p>Prefer to talk now?</p>
+          <a href={`tel:${site.phoneHref}`} class="quote-page__call" data-track="phone_click">
+            <Icon name="phone" size={20} /> {site.phone}
+          </a>
+          <small>{site.hours[0].days} {site.hours[0].hours}</small>
+        </div>
+      </div>
+      <div class="quote-page__form">
+        <QuoteForm />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .quote-page { background: radial-gradient(110% 130% at 100% 0%, var(--ink-3), var(--ink) 55%); padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+  .quote-page__inner { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: start; }
+  .quote-page__intro h1 { margin-block: 0.75rem 1rem; }
+  .quote-page__intro .lead { max-width: 46ch; }
+  .quote-page__trust { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-top: 1.75rem; }
+  .quote-page__trust li { display: flex; align-items: center; gap: 0.5rem; color: var(--text-on-dark); font-weight: 550; }
+  .quote-page__trust :global(svg) { color: var(--accent-bright); flex: none; }
+  .quote-page__or { margin-top: 1.75rem; background: rgba(255,255,255,0.04); border-color: var(--line-on-dark); display: inline-flex; flex-direction: column; gap: 0.35rem; align-items: flex-start; }
+  .quote-page__or p { color: var(--muted-on-dark); font-size: 0.9rem; }
+  .quote-page__call { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-size: 1.6rem; color: #fff; text-decoration: none; }
+  .quote-page__call :global(svg) { color: var(--accent-bright); }
+  .quote-page__or small { color: var(--muted-on-dark); }
+  @media (max-width: 900px) { .quote-page__inner { grid-template-columns: 1fr; gap: 2rem; } }
+</style>

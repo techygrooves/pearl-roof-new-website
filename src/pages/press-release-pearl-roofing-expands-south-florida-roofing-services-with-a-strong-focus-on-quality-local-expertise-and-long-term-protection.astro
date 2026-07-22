@@ -1,0 +1,76 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCTA from '../components/FinalCTA.astro';
+import { site } from '../data/site';
+import { breadcrumbSchema } from '../lib/schema';
+
+const path = '/press-release-pearl-roofing-expands-south-florida-roofing-services-with-a-strong-focus-on-quality-local-expertise-and-long-term-protection/';
+const crumbs = [ { label: 'Home', href: '/' }, { label: 'News', href: '/press-release-pearl-roofing-expands-south-florida-roofing-services-with-a-strong-focus-on-quality-local-expertise-and-long-term-protection/' } ];
+const title = 'Pearl Roofing Expands South Florida Roofing Services | Pearl Roofing';
+const description = 'Pearl Roofing expands its South Florida roofing services with a focus on quality, local expertise and long-term protection for homes and businesses.';
+---
+<BaseLayout title={title} description={description} canonical={path} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero
+    eyebrow="News &amp; Press"
+    title="Pearl Roofing expands South Florida roofing services"
+    lead="A renewed focus on quality workmanship, local expertise and long-term protection for homeowners, businesses and property managers across the region."
+    crumbs={crumbs}
+    variant="ink"
+    showCTAs={false}
+  />
+
+  <article class="section">
+    <div class="container article">
+      <!--
+        ▶ OWNER: This is a factual placeholder version of the press release,
+          written only from verified information. The original press-release
+          copy could not be imported automatically. Paste the original text
+          here to fully preserve the published wording. Do not add quotes,
+          dates or claims that aren't in the real release.
+      -->
+      <p class="article__lead">{site.name}, a licensed South Florida roofing contractor based in {site.address.city}, is strengthening its roofing services for homeowners, businesses and property managers across Miami-Dade and Broward — with an emphasis on quality installation, local expertise and roofs built to protect properties for the long term.</p>
+
+      <h2>A commitment to quality and local expertise</h2>
+      <p>South Florida’s climate is uniquely demanding. Intense sun, salt air near the coast, heavy seasonal rain and hurricane-season winds all place real stress on a roof. {site.name} focuses on roofing that is installed correctly for those conditions — with proper materials, fastening and detailing — rather than work that only looks good on day one.</p>
+      <p>As a licensed Florida roofing contractor ({site.license.number}), {site.name} serves both residential and commercial properties, installing and repairing tile, shingle, metal and flat roofing systems. The company works with homeowners, businesses, property managers and HOA communities throughout the region.</p>
+
+      <h2>Services across South Florida</h2>
+      <p>{site.name}’s services span the full range of roofing needs, including:</p>
+      <ul class="check-list" role="list">
+        <li><Icon name="check-circle" size={18} /> Residential and commercial roofing</li>
+        <li><Icon name="check-circle" size={18} /> Roof repair, replacement and leak repair</li>
+        <li><Icon name="check-circle" size={18} /> Roof inspections and storm-damage assessment</li>
+        <li><Icon name="check-circle" size={18} /> Roof coatings and waterproofing</li>
+        <li><Icon name="check-circle" size={18} /> Tile, shingle, metal and flat roofing systems</li>
+      </ul>
+
+      <h2>Focused on long-term protection</h2>
+      <p>The company’s approach centers on honest assessments and durable results: inspecting thoroughly, recommending repair or replacement based on what a roof genuinely needs, and installing to a standard designed to last in the South Florida climate. Free, no-obligation estimates are available to homeowners and businesses across the service area.</p>
+
+      <div class="article__cta">
+        <p><strong>About {site.legalName}</strong></p>
+        <p>{site.name} is a licensed and insured South Florida roofing contractor based in {site.address.city}, {site.address.region}, serving Miami-Dade and Broward counties. To request a free estimate, call {site.phone} or visit the website.</p>
+        <div class="btn-row">
+          <a href={site.quoteUrl} class="btn btn--primary" data-track="quote_click">Get a Free Estimate</a>
+          <a href={`tel:${site.phoneHref}`} class="btn btn--secondary" data-track="phone_click"><Icon name="phone" size={18} /> {site.phone}</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <FinalCTA />
+</BaseLayout>
+
+<style>
+  .article { max-width: 760px; }
+  .article__lead { font-size: var(--fs-lead); line-height: 1.6; color: var(--ink); margin-bottom: 1.75rem; }
+  .article h2 { font-size: var(--fs-h3); margin-block: 2rem 0.85rem; }
+  .article p { color: var(--text); margin-bottom: 1rem; }
+  .check-list { display: grid; gap: 0.6rem; margin: 1rem 0 1.5rem; }
+  .check-list li { display: flex; align-items: flex-start; gap: 0.6rem; }
+  .check-list li :global(svg) { color: var(--accent); flex: none; margin-top: 2px; }
+  .article__cta { margin-top: 2.5rem; padding: 1.75rem; background: var(--pearl); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+  .article__cta .btn-row { margin-top: 1rem; }
+</style>
